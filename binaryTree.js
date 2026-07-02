@@ -10,7 +10,9 @@ export class Tree {
     }
 
     buildTree(array) {
-        const sortedArray = array.toSorted((a, b) => a - b);
+        const sortedArray = array
+        .toSorted((a, b) => a - b)
+        .filter((value, index, arr) => value !== arr[index-1]);
         console.log(sortedArray);
         return recursion(sortedArray);
 
@@ -29,6 +31,75 @@ export class Tree {
         };
     }
 
+    printTree (node) {
+        const prettyPrint = (node, prefix = '', isLeft = true) => {
+            if (node === null || node === undefined) {
+                return;
+            }
+
+            prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
+            console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
+            prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
+        };
+        prettyPrint(node);
+    }
+
+    includes(value) {
+        const node = this.root;
+
+        while (node !== null) {
+        if (node.data === value) return true;
+
+        if (value < node.data) {
+            node = node.left;
+            } else {
+                node = node.right;
+                }
+        }
+        return false;
+    }
+
+    insert(value) {
+
+    }
+
+    deleteItem(value) {
+
+    }
+
+    levelOrderForEach(callback) {
+
+    }
+
+    inOrderForEach(callback) {
+
+    }
+
+    preOrderForEach(callback) {
+
+    }
+
+    postOrderForEach(callback) {
+
+    }
+
+    height(value) {
+
+    }
+
+    depth(value) {
+
+    }
+
+    isBalanced() {
+
+    }
+
+    rebalance()  {
+
+    }
+
+
 }
 
 
@@ -38,9 +109,6 @@ export class Node {
         this.left = left || null;
         this.right = right || null;
     }
-
-
-  
 }
 
     
