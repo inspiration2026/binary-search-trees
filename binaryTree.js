@@ -60,12 +60,104 @@ export class Tree {
     }
 
     insert(value) {
+        if (this.root === null) {
+            this.root = new Node(value);
+            return;
+        }
+        const node = this.root;
 
+        while (true) {
+        if (node.data === value) return;
+        
+        if (value < node.data) {
+            if (node.left === null) {
+                    node.left = new Node (value);
+                    return;
+                }
+            node = node.left;
+            
+
+            } else if (value > node.data) {
+                    if (node.right === null) {
+                        node.right = new Node (value);
+                        return;
+                    }
+                node = node.right;
+                }
+        }
     }
 
     deleteItem(value) {
+        if (this.root === null) {
+            console.log ('The Tree is empty');
+            return;
+        }
+        let current = this.root;
+        let parent = null;
 
+        while (current !== null && current.data !== value) {
+        parent = current;
+        if (value < current.data) {
+            current = current.left;
+            } else {
+                current = current.right;
+                };
+        };
+
+        if (current === null) return;
+
+        // no child case
+        if (current.left === null && current.right === null) {
+            if (parent === null ) {
+                this.root = null
+            } else if (parent.left == current) {
+                    parent.left = null
+                } else if (parent.right == current) {
+                    parent.right = null
+                }
+            }
+
+        // one child case
+        else if (current.left === null) {           
+            if (parent === null) {
+                this.root = current.right;
+            } else if (parent.left === current) {
+                parent.left = current.right;
+            } else {
+                parent.right = current.right;
+            }
+                } else if (current.right === null) {    
+                    if (parent === null) {
+                        this.root = current.left;
+                    } else if (parent.left === current) {
+                        parent.left = current.left;
+                    } else {
+                        parent.right = current.left;
+                    }
+                }
+
+        // two child case
+        else {
+            let successor = current.right;
+            let successorParent = current;
+
+            while (successor.left !== null) {
+                    successorParent = successor;
+                    successor = successor.left
+                };
+
+            current.data = successor.data;
+
+            // delete successor
+        
+            if (successorParent.left === successor) {
+                successorParent.left = successor.right;
+                } else {
+                    successorParent.right = successor.right;   
+            } 
+        }
     }
+
 
     levelOrderForEach(callback) {
 
