@@ -37,12 +37,14 @@ tree.insert(150);
 tree.insert(200);
 tree.insert(300);
 tree.insert(250);
+tree.printTree(tree.root);
 
 console.log("5. Is balanced after unbalancing?", tree.isBalanced());
 
 // Rebalance
 console.log("\n6. Rebalancing...");
 tree.rebalance();
+tree.printTree(tree.root);
 
 console.log("7. Is balanced after rebalance?", tree.isBalanced());
 
