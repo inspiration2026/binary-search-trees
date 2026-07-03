@@ -13,7 +13,7 @@ export class Tree {
         const sortedArray = array
         .toSorted((a, b) => a - b)
         .filter((value, index, arr) => value !== arr[index-1]);
-        console.log(sortedArray);
+        console.log(`Sorted:  ${sortedArray}`);
         return recursion(sortedArray);
 
         function recursion (arraySort) {
@@ -64,7 +64,7 @@ export class Tree {
             this.root = new Node(value);
             return;
         }
-        const node = this.root;
+        let node = this.root;
 
         while (true) {
         if (node.data === value) return;
@@ -160,35 +160,182 @@ export class Tree {
 
 
     levelOrderForEach(callback) {
+        if (callback === null || callback === undefined || typeof callback !== 'function') {
+            throw new Error('No callback was provided !');
+            return;
+        };
 
+        if (this.root === null) {
+            throw new Error('The Tree is empty !');
+            return;
+        };
+
+        let current = null;
+        let queue = [this.root];
+
+        while (queue.length !== 0) {
+
+            current = queue[0];
+
+            if (current.left) queue.push(current.left);
+            if (current.right) queue.push(current.right);
+
+            callback(current.data);
+            queue.shift();
+        }
+            
+            
     }
 
     inOrderForEach(callback) {
 
+        if (callback === null || callback === undefined || typeof callback !== 'function') {
+            throw new Error('No callback was provided !');
+            return;
+        };
+
+        if (this.root === null) {
+            throw new Error('The Tree is empty !');
+            return;
+        };
+
+            function recursion(node) {
+                if (node === null) return;
+
+                recursion(node.left);
+                callback(node.data);
+                recursion(node.right);
+            }
+        
+        recursion(this.root);
     }
 
     preOrderForEach(callback) {
 
+        if (callback === null || callback === undefined || typeof callback !== 'function') {
+            throw new Error('No callback was provided !');
+            return;
+        };
+
+        if (this.root === null) {
+            throw new Error('The Tree is empty !');
+            return;
+        };
+
+            function recursion(node) {
+                if (node === null) return;
+
+                callback(node.data);
+                recursion(node.left);
+                recursion(node.right);
+            }
+        
+        recursion(this.root);
     }
 
     postOrderForEach(callback) {
+        if (callback === null || callback === undefined || typeof callback !== 'function') {
+            throw new Error('No callback was provided !');
+            return;
+        };
 
+        if (this.root === null) {
+            throw new Error('The Tree is empty !');
+            return;
+        };
+
+            function recursion(node) {
+                if (node === null) return;
+
+                recursion(node.left);
+                recursion(node.right);
+                callback(node.data);
+            }
+        
+        recursion(this.root);
     }
 
     height(value) {
+        const node = this.root;
 
+        while (node !== null) {
+        if (node.data === value) return getHeight(node);
+
+        if (value < node.data) {
+            node = node.left;
+            } else {
+                node = node.right;
+                }
+        }
+        return undefined;
+
+            function getHeight(node) {
+                if (node === null) return -1;
+                const leftHeight = getHeight(node.left);
+                const rightHeight = getHeight(node.right);
+
+                return 1 + Math.max(leftHeight, rightHeight);
+            }
     }
 
     depth(value) {
+        const node = this.root;
+        let d = 0;
 
+        while (node !== null) {
+        if (node.data === value) return d;
+
+        if (value < node.data) {
+            node = node.left;
+            d++;
+            } else {
+                node = node.right;
+                d++;
+                }
+        }
+        return undefined;
     }
 
     isBalanced() {
+        function checkBalance(node) {
+            if (node === null) return { height: -1, balanced: true };
+
+            const left = checkBalance(node.left);
+            const right = checkBalance(node.right);
+
+            const height = 1 + Math.max(left.height, right.height);
+            const balanced = left.balanced && 
+                            right.balanced && 
+                            Math.abs(left.height - right.height) <= 1;
+
+        return { height, balanced };
+        }
+
+    if (this.root === null) return true;
+
+    return checkBalance(this.root).balanced;
 
     }
 
     rebalance()  {
 
+        if (this.root === null) {
+            throw new Error('The Tree is empty !');
+            return;
+        };
+        const newArray = [];
+
+            function recursion(node) {
+                if (node === null) return;
+
+                recursion(node.left);
+                newArray.push(node.data);
+                recursion(node.right);
+            }
+        
+        recursion(this.root);
+
+        this.root = this.buildTree(newArray);
     }
 
 
